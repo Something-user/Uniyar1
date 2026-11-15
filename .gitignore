@@ -1,4 +1,8 @@
 .venv/
+.venv1/
 .idea/
 tests.py
 dz22_09.py
+Lab4/my_project/
+Lab4/my_project.zip
+Lab4/access.log
