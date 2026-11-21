@@ -1,5 +1,7 @@
 import shutil
 import os
+from pathlib import Path
+
 
 archive_path = 'my_project.zip'
 
@@ -13,7 +15,7 @@ sum_sizes = 0
 
 for dirpath, dirnames, filenames in os.walk('my_project'):
     for file in filenames:
-        filepath = os.path.join(dirpath, file)
+        filepath = Path(dirpath) / file
         size_file = os.path.getsize(filepath)
         sum_sizes += size_file
 
