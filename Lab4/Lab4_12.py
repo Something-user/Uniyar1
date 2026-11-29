@@ -1,4 +1,5 @@
 import re
+from pathlib import Path
 
 # Паттерн для нахождения кодов состояния и размеры ответов
 pattern_code_status = re.compile(r'(\d{3})\s+(\d+)$')
@@ -52,11 +53,21 @@ def logs_in_time_range(data, string_on_file, min_date, max_date):
     return result
 
 
-with open("access.log", "r") as file:
-    strings_on_file = file.readlines()
+while True:
+    types = input("Введите путь до нужно файла: \n")
+    file_path = Path(types.strip('"'))
+    if file_path.is_dir():
+        continue
+
+    try:
+        with open(file_path, "r", encoding="UTF-8") as file:
+            strings_on_file = file.readlines()
+            break
+    except OSError:
+        print("Проверьте введённный путь!!!\nПроверьте, что путь включает в себя файл")
+
 
 datas = division_string(strings_on_file)
-
 means_sizes = mean_size(datas)
 counter_of_errors = count_errors(datas)
 
