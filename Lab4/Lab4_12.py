@@ -54,10 +54,8 @@ def logs_in_time_range(data, string_on_file, min_date, max_date):
 
 
 while True:
-    types = input("Введите путь до нужно файла: \n")
-    file_path = Path(types.strip('"'))
-    if file_path.is_dir():
-        continue
+    input_path = input("Введите путь до нужно файла: \n")
+    file_path = Path(input_path.strip('"'))
 
     try:
         with open(file_path, "r", encoding="UTF-8") as file:
