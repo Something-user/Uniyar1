@@ -3,9 +3,7 @@
 .idea/
 tests.py
 dz22_09.py
-Lab4/my_project/
-Lab4/my_project.zip
-Lab4/access.log
+datas/
 diskretka.py
 Lab4/output.txt
 Lab4/Lab4_13.py
@@ -13,3 +11,6 @@ Lab5/employees.csv
 Lab5/employees.json
 Lab5/writer_csv.py
 Lab5/employees_restored.csv
+Lab5/customers.json
+Lab5/data.json
+Lab5/orders.csv

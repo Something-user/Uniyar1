@@ -1,27 +1,35 @@
 import csv
 import json
+from pathlib import Path
 
+
+input_path = input("Введите путь до нужно файла: \n")
+file_path = Path(input_path.strip('"'))
 
 def csv_to_json():
     employees = []
+    try:
+        with open(file_path, "r", encoding="UTF-8", newline="") as file:
+            reader = csv.DictReader(file)
+            for row in reader:
+                employee = {
+                    "id": int(row["id"]),
+                    "name": row["name"],
+                    "age": int(row["age"]),
+                    "job": {
+                        "position": row["position"],
+                        "salary": int(row["salary"])
+                    },
+                    "remote": row["remote"].strip().lower() == "true"
+                }
+                employees.append(employee)
+    except OSError:
+        print(
+            "Проверьте введённный путь!!!\n"
+            "Проверьте, что путь включает в себя файл")
 
-    with open("employees.csv", "r", encoding="UTF-8", newline="") as file:
-        reader = csv.DictReader(file)
-        for row in reader:
-            employee = {
-                "id": int(row["id"]),
-                "name": row["name"],
-                "age": int(row["age"]),
-                "job": {
-                    "position": row["position"],
-                    "salary": int(row["salary"])
-                },
-                "remote": row["remote"].strip().lower() == "true"
-            }
-            employees.append(employee)
-
-    with open("employees.json", "w", encoding="UTF-8") as f:
-        json.dump(employees, f, indent=4, ensure_ascii=False)
+        with open("employees.json", "w", encoding="UTF-8") as f:
+            json.dump(employees, f, indent=4, ensure_ascii=False)
 
 def json_to_csv():
     with open("employees.json", "r", encoding="UTF-8") as f:
