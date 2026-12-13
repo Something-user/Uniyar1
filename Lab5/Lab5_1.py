@@ -1,12 +1,13 @@
 import csv
 import json
-from pathlib import Path
+
 
 def csv_to_json():
     employees = []
 
-    with open("employees.csv", "r", encoding="UTF-8") as file:
-        for row in csv.DictReader(file):
+    with open("employees.csv", "r", encoding="UTF-8", newline="") as file:
+        reader = csv.DictReader(file)
+        for row in reader:
             employee = {
                 "id": int(row["id"]),
                 "name": row["name"],
@@ -20,7 +21,7 @@ def csv_to_json():
             employees.append(employee)
 
     with open("employees.json", "w", encoding="UTF-8") as f:
-        json.dump(employees, f, indent=4)
+        json.dump(employees, f, indent=4, ensure_ascii=False)
 
 def json_to_csv():
     with open("employees.json", "r", encoding="UTF-8") as f:
