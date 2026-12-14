@@ -1,6 +1,7 @@
 import json
 import csv
 from pathlib import Path
+
 '''
 cur_dir = Path.cwd()
 output_path = cur_dir.parent / "datas\Lab5\data.json"
@@ -17,7 +18,6 @@ while True:
     except OSError:
         print("Проверьте введённный путь!!!\n"
               "Проверьте, что путь включает в себя файл")
-
 
 input_path = input("Введите путь до файла с информацией о заказах: \n")
 file_path = Path(input_path.strip('"'))
@@ -43,8 +43,5 @@ for row in customers:
             if order["status"].strip().lower() == "completed":
                 data[id]["orders_completed"] += 1
 
-
-
 with open("data.json", "w", encoding="UTF-8") as f:
     json.dump(data, f, indent=4)
-
